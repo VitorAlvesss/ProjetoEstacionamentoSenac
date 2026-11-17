@@ -28,7 +28,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             
             console.log("Usuário criado com sucesso:", dados);
-            window.location.href = 'login.html';
+            formCadastro.reset();
+            window.location.href = "../../../jsDoFrontLogin/index.html";
         }
         catch (error) {
             console.error("Erro ao criar usuário:", error);
