@@ -1,0 +1,387 @@
+/* =========================================================
+   1. DEFINIÇÃO DE VARIÁVEIS DE CORES E TEMAS
+========================================================= */
+
+/* TEMA ESCURO (PADRÃO) */
+:root {
+  --bg-body: #0b0f19;
+  --bg-cabecalho: #0f172a;
+  --bg-card: #0f172a;
+  --bg-item-vaga: #162032;
+  --borda: #1e293b;
+  --borda-suave: #223147;
+  --sombra: rgba(0, 0, 0, 0.2);
+
+  --texto-principal: #ffffff;
+  --texto-secundario: #f1f5f9;
+  --texto-mutado: #94a3b8;
+  --texto-suave: #64748b;
+  --texto-destaque: #cbd5e1;
+
+  --fundo-azul: rgba(59, 130, 246, 0.15);
+  --cor-azul: #3b82f6;
+  --fundo-verde: rgba(34, 197, 94, 0.15);
+  --cor-verde: #22c55e;
+  --fundo-vermelho: rgba(239, 68, 68, 0.15);
+  --cor-vermelho: #ef4444;
+  --fundo-amarelo: rgba(234, 179, 8, 0.15);
+  --cor-amarelo: #eab308;
+  --fundo-roxo: rgba(168, 85, 247, 0.15);
+  --cor-roxo: #a855f7;
+  --borda-roxo: rgba(168, 85, 247, 0.3);
+}
+
+/* TEMA CLARO */
+body.light-theme {
+  --bg-body: #f8fafc;
+  --bg-cabecalho: #11225a; 
+  --bg-card: #ffffff;
+  --bg-item-vaga: #f1f5f9;
+  --borda: #cbd5e1;
+  --borda-suave: #e2e8f0;
+  --sombra: rgba(0, 0, 0, 0.05);
+
+  --texto-principal: #0f172a;
+  --texto-secundario: #1e293b;
+  --texto-mutado: #64748b;
+  --texto-suave: #94a3b8;
+  --texto-destaque: #334155;
+
+  --fundo-azul: #eff6ff;
+  --cor-azul: #2563eb;
+  --fundo-verde: #f0fdf4;
+  --cor-verde: #16a34a;
+  --fundo-vermelho: #fef2f2;
+  --cor-vermelho: #dc2626;
+  --fundo-amarelo: #fefce8;
+  --cor-amarelo: #ca8a04;
+  --fundo-roxo: #faf5ff;
+  --cor-roxo: #9333ea;
+  --borda-roxo: #e9d5ff;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+  animation-timing-function: ease-in-out;
+}
+
+/* =========================================================
+   2. REGRAS GERAIS E LAYOUT
+========================================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: var(--bg-body);
+  color: var(--texto-secundario);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.main-wrapper {
+  flex: 1;
+  width: 100%;
+  margin-left: 0;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.pagina-pagamento {
+  width: 100%;
+}
+
+/* =========================================================
+   3. CABEÇALHO PRINCIPAL
+========================================================= */
+
+.cabecalho-principal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--bg-cabecalho);
+  color: #ffffff;
+  padding: 14px 24px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  border: 1px solid var(--borda);
+  box-shadow: 0 4px 12px var(--sombra);
+  position: relative;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  z-index: 2;
+}
+
+.img-logo {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+}
+
+.page-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 1;
+}
+
+.page-title h1 {
+  font-size: 1.3rem;
+  color: #ffffff !important;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.page-title p {
+  font-size: 0.75rem;
+  color: #94a3b8 !important;
+  margin-top: 2px;
+}
+
+.info-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 18px;
+  z-index: 2;
+}
+
+.btnTema {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  font-size: 1.2rem;
+  padding: 4px;
+  transition: transform 0.2s ease;
+}
+
+.btnTema:hover {
+  transform: scale(1.1);
+}
+
+#data-hora {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 0.78rem;
+  color: #dde0e3;
+}
+
+.botao-icone {
+  position: relative;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.botao-icone:hover {
+  transform: scale(1.1);
+}
+
+.botao-icone .emblema {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background-color: #ef4444;
+  color: white;
+  font-size: 0.62rem;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+#usuario-logado {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.detalhes-usuario {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.75rem;
+}
+
+#avatar {
+  font-size: 1.6rem;
+  color: var(--texto-mutado);
+}
+
+.nome-usuario {
+  color: var(--texto-principal);
+  font-weight: 600;
+}
+
+#status-usuario {
+  font-size: 0.65rem;
+  color: rgb(49, 247, 0);
+}
+
+/* =========================================================
+   4. CARDS DE RESUMO FINANCEIRO (PADRÃO TELA DE VAGAS)
+========================================================= */
+
+.grid-resumo-financeiro {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.card-metrica {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px var(--sombra);
+  box-sizing: border-box;
+}
+
+.metrica-icone {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.metrica-icone.verde { background: var(--cor-verde); color: #ffffff; }
+.metrica-icone.azul { background: var(--cor-azul); color: #ffffff; }
+.metrica-icone.vermelho { background: var(--cor-vermelho); color: #ffffff; }
+
+.metrica-icone span {
+  font-size: 26px;
+}
+
+.metrica-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metrica-titulo {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--texto-mutado);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.metrica-valor {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--texto-principal);
+}
+
+/* =========================================================
+   5. TABELA DE ÚLTIMOS PAGAMENTOS
+========================================================= */
+
+.card-pagamento {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px var(--sombra);
+}
+
+.ultimos-pagamentos {
+  width: 100%;
+}
+
+.cabecalho-tabela {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.titulo-secao {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--texto-principal);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.cabecalho-tabela a {
+  color: var(--cor-azul);
+  font-size: 12px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.cabecalho-tabela a:hover {
+  text-decoration: underline;
+}
+
+.tabela-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ultimos-pagamentos table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ultimos-pagamentos th {
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--borda);
+  color: var(--texto-mutado);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ultimos-pagamentos td {
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--borda-suave);
+  color: var(--texto-principal);
+  font-size: 12px;
+}
+
+.ultimos-pagamentos tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* =========================================================
+   6. RESPONSIVIDADE
+========================================================= */
+
+@media (max-width: 1000px) {
+  .grid-resumo-financeiro {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+}

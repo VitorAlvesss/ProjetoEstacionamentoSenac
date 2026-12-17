@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recuperar Senha - Goiabinha&CIA</title>
+  
+  <link rel="icon" type="image/jpeg" href="goiabas-vermelhas.png">
+  
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/Frontend/src/styles/estacionamento.css">
+  <link rel="icon" type="image/x-icon" href="/Frontend/public/icon-guia.png">
+
+  <style>
+    [hidden] { display: none !important; }
+    .form-msg { padding: 10px; border-radius: 8px; margin: 12px 0; }
+    .form-msg.erro { color: #b42318; background: #fee4e2; }
+    .form-msg.sucesso { color: #067647; background: #d1fadf; }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    
+    <aside class="hero-section">
+      <header class="brand">
+        <img src="/Frontend/public/logo.png" alt="Logo Goiabinha" class="brand-logo-img">
+        <div class="brand-text">
+          
+        </div>
+      </header>
+
+      <main class="hero-content">
+        <h2>Recuperação simples.</h2>
+        <h2 class="highlight">Acesso rápido.</h2>
+        <p>Enviaremos as instruções de redefinição diretamente para o seu e-mail cadastrado.</p>
+      </main>
+
+      <footer class="features-bar">
+        <div class="feature-item">
+          <span class="icon">🔒</span>
+          <div>
+            <strong>Processo Seguro</strong>
+            <p>Link de uso único</p>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <span class="icon">⚡</span>
+          <div>
+            <strong>Envio Rápido</strong>
+            <p>Receba em instantes</p>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <span class="icon">💬</span>
+          <div>
+            <strong>Suporte 24/7</strong>
+            <p>Ajuda se precisar</p>
+          </div>
+        </div>
+      </footer>
+
+      <small class="copyright">&copy; 2024 Goiabinha&CIA - Todos os direitos reservados.</small>
+    </aside>
+
+    <main class="login-section">
+      <div class="login-card">
+        <a href="../Login/index.html" class="back-link">← Voltar para o login</a>
+        <div class="login-header">
+          <img src="/Frontend/public/icon-guia.png" alt="Goiabinha" class="login-avatar-img">
+          <h2 id="titulo-etapa">Esqueceu sua senha?</h2>
+          <p id="descricao-etapa">Digite seu e-mail cadastrado para receber um código de recuperação.</p>
+        </div>
+        <p id="recuperar-msg" class="form-msg" role="status" hidden></p>
+        <form id="form-email" class="login-form">
+          <div class="input-group">
+            <label for="email">E-mail cadastrado</label>
+            <div class="input-wrapper">
+              <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Enviar código de recuperação</button>
+          <button type="button" id="btn-ja-tenho-codigo" class="forgot-link">Já tenho um código</button>
+        </form>
+        <form id="form-nova-senha" class="login-form" hidden>
+          <div class="input-group" id="grupo-codigo">
+            <label for="codigo">Código de 6 dígitos</label>
+            <div class="input-wrapper">
+              <input type="text" id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="nova-senha">Nova senha</label>
+            <div class="input-wrapper">
+              <input type="password" id="nova-senha" autocomplete="new-password" required>
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="confirmar-senha">Confirme a nova senha</label>
+            <div class="input-wrapper">
+              <input type="password" id="confirmar-senha" autocomplete="new-password" required>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary">Redefinir senha</button>
+          <button type="button" id="btn-reenviar" class="forgot-link">Enviar outro código</button>
+        </form>
+      </div>
+    </main>
+
+  </div>
+
+  <script type="module" src="/Frontend/src/assets/js/esqueciSenha.js"></script>
+</body>
+</html>
+
+
+

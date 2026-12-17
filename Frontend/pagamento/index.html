@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Ícones -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="icon" type="image/x-icon" href="/Frontend/public/icon-guia.png">
+    <link rel="stylesheet" href="/Frontend/src/styles/menu.css">
+    <link rel="stylesheet" href="/Frontend/src/styles/pagamento.css">
+
+    <title>Goiabinha & CIA - Pagamento</title>
+</head>
+
+<body>
+
+    <!-- MENU LATERAL -->
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-bars hamburger-icon" id="sidebarToggleBtn" title="Fechar Menu"></i>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li class="nav-item">
+                    <a href="/Frontend/index.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/Frontend/tela_cadastro/index.html"><i class="material-symbols-outlined">
+                            app_registration</i> Cadastro</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/Frontend/vagas/index.html"><i class="fa-solid fa-square-parking"></i> Vagas</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/Frontend/TelaVeiculos/index.html"><i class="fa-solid fa-car"></i> Veículos / Usuários</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/Frontend/entradaSaida/index.html"><i class="fa-solid fa-right-to-bracket"></i> Entradas e
+                        Saídas</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/Frontend/pagamento/index.html"><i class="fa-solid fa-dollar-sign"></i> Financeiro</a>
+                </li>
+
+
+            </ul>
+        </nav>
+
+        <div class="sidebar-copyright">
+            © 2024 Goiabinha&CIA<br>Todos os direitos reservados.
+        </div>
+    </aside>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div class="main-wrapper">
+
+        <!-- HEADER SUPERIOR -->
+        <header class="cabecalho-principal">
+            <div class="cabecalho-esquerda">
+                <i class="fa-solid fa-bars hamburger-icon" id="topHeaderToggleBtn" title="Abrir Menu"></i>
+                <div class="brand-logo">
+                    <img src="/Frontend/public/logo.png" alt="Goiabinha & CIA" class="img-logo">
+                </div>
+            </div>
+
+            <!-- TÍTULO DA PÁGINA -->
+            <div class="page-title">
+                <h1 id="pageTitle">Financeiro</h1>
+                <p id="pageSubtitle">Acompanhe o faturamento do estacionamento</p>
+            </div>
+
+            <div class="info-cabecalho">
+                <section class="mudarTema">
+                    <button id="btnConfig" class="btnTema" title="Mudar Tema">
+                        <span class="material-symbols-outlined">routine</span>
+                    </button>
+                </section>
+
+                <!-- Data e Hora -->
+                <div id="data-hora">
+                    <span id="hora-atual">--:--:--</span>
+                    <small id="data-atual">--/--/----</small>
+                </div>
+
+                <!-- Notificação -->
+                <div id="notificacao" class="botao-icone">
+                    <span class="material-symbols-outlined">notifications</span>
+
+                    <span class="emblema" id="qtd-notificacoes">0</span>
+                </div>
+
+                <!-- Usuario -->
+                <div id="usuario-logado">
+                    <i id="avatar" class="fa-solid fa-circle-user avatar"></i>
+                    <div class="user-details">
+                        <div class="detalhes-usuario">
+                            <span id="nome-usuario" style="font-weight: 600;">Administrador</span>
+                            <span id="status-usuario" class="status">Online</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- CORPO DA TELA DE PAGAMENTO -->
+        <main class="pagina-pagamento">
+
+            <!-- TRÊS CARDS DE RESUMO FINANCEIRO (ESTILO IGUAL A TELA DE VAGAS) -->
+            <div class="grid-resumo-financeiro">
+                <div class="card-metrica">
+                    <div class="metrica-icone verde">
+                        <span class="material-symbols-outlined">payments</span>
+                    </div>
+                    <div class="metrica-info">
+                        <span class="metrica-titulo">Total de ganho hoje</span>
+                        <strong class="metrica-valor">R$ 0,00</strong>
+                    </div>
+                </div>
+
+                <div class="card-metrica">
+                    <div class="metrica-icone azul">
+                        <span class="material-symbols-outlined">calendar_month</span>
+                    </div>
+                    <div class="metrica-info">
+                        <span class="metrica-titulo">Total de ganho no mês</span>
+                        <strong class="metrica-valor">R$ 0,00</strong>
+                    </div>
+                </div>
+
+                <div class="card-metrica">
+                    <div class="metrica-icone vermelho">
+                        <span class="material-symbols-outlined">pending_actions</span>
+                    </div>
+                    <div class="metrica-info">
+                        <span class="metrica-titulo">Pagamentos pendentes</span>
+                        <strong class="metrica-valor">0</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TABELA ÚLTIMOS PAGAMENTOS -->
+            <section class="card-pagamento ultimos-pagamentos">
+                <div class="cabecalho-tabela">
+                    <h3 class="titulo-secao">ÚLTIMOS PAGAMENTOS</h3>
+                    <a href="#">Ver todos</a>
+                </div>
+
+                <div class="tabela-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>PLACA</th>
+                                <th>PROPRIETÁRIO</th>
+                                <th>SAÍDA</th>
+                                <th>PERMANÊNCIA</th>
+                                <th>VALOR</th>
+                                <th>FORMA PAGAMENTO</th>
+                                <th>VAGA</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>DEF-4G56</td>
+                                <td>Juliana Ferreira</td>
+                                <td>20/05/2024 13:02</td>
+                                <td>01h47min</td>
+                                <td>R$ 14,00</td>
+                                <td>Cartão de Débito</td>
+                                <td>A01 - Setor A</td>
+                            </tr>
+                            <tr>
+                                <td>GHI-7J89</td>
+                                <td>Lucas Martins</td>
+                                <td>20/05/2024 12:55</td>
+                                <td>00h45min</td>
+                                <td>R$ 8,00</td>
+                                <td>Dinheiro</td>
+                                <td>B02 - Setor B</td>
+                            </tr>
+                            <tr>
+                                <td>JKL-9M01</td>
+                                <td>Rafael Souza</td>
+                                <td>20/05/2024 11:30</td>
+                                <td>02h15min</td>
+                                <td>R$ 20,00</td>
+                                <td>PIX</td>
+                                <td>C05 - Setor C</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script type="module" src="/Frontend/src/assets/js/financeiro.js"></script>
+    <script>
+        if (localStorage.getItem('sidebar-collapsed') === 'true') {
+            document.documentElement.classList.add('sidebar-is-collapsed');
+        }
+    </script>
+
+</body>
+
+</html>
